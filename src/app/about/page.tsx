@@ -1,5 +1,5 @@
-import WorldPlaceholder from "../../components/worlds/world_placeholder";
+import AboutPage from "../../components/worlds/about/about_page";
 
-export default function AboutPage() {
-  return <WorldPlaceholder planetId="about" />;
+export default function AboutRoute() {
+  return <AboutPage />;
 }

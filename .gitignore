@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Personal assets
+/public/images/about/profile.jpg
+/public/documents/resume.pdf
+
+# Private documents
+/private/
+
+# Environment variables
+.env.local
+
+# Personal photograph
+/public/images/about/profile.jpg
