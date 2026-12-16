@@ -11,7 +11,7 @@ import LocationPlanet from "../planets/variants/location_planet";
 import EducationPlanet from "../planets/variants/education_planet";
 import InternshipsPlanet from "../planets/variants/internships_planet";
 import ProjectsPlanet from "../planets/variants/projects_planet";
-import ExperiencePlanet from "../planets/variants/experience_planet";
+import SkillsPlanet from "../planets/variants/skills_planet";
 import ContactPlanet from "../planets/variants/contact_planet";
 
 const PLANET_COMPONENTS: Record<
@@ -23,7 +23,7 @@ const PLANET_COMPONENTS: Record<
   education: EducationPlanet,
   internships: InternshipsPlanet,
   projects: ProjectsPlanet,
-  experience: ExperiencePlanet,
+skills: SkillsPlanet,
   contact: ContactPlanet,
 };
 

@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "The Abhi Universe | Abhi Nishan",
   description:
-    "Explore the personal, academic and professional universe of Abhi Nishan through an interactive cinematic 3D experience.",
+  "Explore the personal universe of Abhi, featuring projects, education, internships, technical skills, and artificial intelligence.",
 };
 
 export default function RootLayout({

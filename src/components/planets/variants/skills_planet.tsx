@@ -17,9 +17,9 @@ import {
   futuristicPlanetFragmentShader,
 } from "../../../shaders/futuristic_planet_shader";
 
-export default function ExperiencePlanet() {
+export default function SkillsPlanet() {
   const config = PLANETS.find(
-    (planet) => planet.id === "experience"
+    (planet) => planet.id === "skills"
   )!;
 
   const meshRef = useRef<Mesh>(null);

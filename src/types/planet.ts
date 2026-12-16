@@ -4,7 +4,7 @@ export type PlanetId =
   | "education"
   | "internships"
   | "projects"
-  | "experience"
+  | "skills"
   | "contact";
 
 export type PlanetPosition = [

@@ -1,145 +1,60 @@
 class AmbientAudio {
-  private context: AudioContext | null = null;
-
-  private masterGain: GainNode | null = null;
-
-  private oscillators: OscillatorNode[] = [];
-
-  private playing = false;
+  private audio: HTMLAudioElement | null = null;
 
   private initialize() {
-    if (this.context) return;
+    if (this.audio) return;
 
-    this.context = new AudioContext();
+    if (typeof window === "undefined") return;
 
-    const context = this.context;
+    this.audio = new Audio("/audio/interstellar.mp3");
 
-    this.masterGain = context.createGain();
+    this.audio.loop = true;
 
-    this.masterGain.gain.value = 0;
+    this.audio.volume = 0.25;
 
-    const filter = context.createBiquadFilter();
-
-    filter.type = "lowpass";
-
-    filter.frequency.value = 450;
-
-    filter.Q.value = 0.5;
-
-    this.masterGain.connect(filter);
-
-    filter.connect(context.destination);
-
-    // Deep atmospheric frequencies
-    const frequencies = [
-      55,
-      82.41,
-      110,
-      164.81,
-    ];
-
-    frequencies.forEach((frequency, index) => {
-      const oscillator =
-        context.createOscillator();
-
-      const gain = context.createGain();
-
-      oscillator.type = "sine";
-
-      oscillator.frequency.value = frequency;
-
-      oscillator.detune.value =
-        index % 2 === 0 ? -3 : 3;
-
-      gain.gain.value =
-        0.12 / (index + 1);
-
-      oscillator.connect(gain);
-
-      gain.connect(this.masterGain!);
-
-      oscillator.start();
-
-      this.oscillators.push(oscillator);
-    });
+    this.audio.preload = "auto";
   }
 
   async play(volume = 0.25) {
     this.initialize();
 
-    if (!this.context || !this.masterGain) {
-      return;
-    }
+    if (!this.audio) return;
 
-    await this.context.resume();
-
-    this.playing = true;
-
-    const now = this.context.currentTime;
-
-    this.masterGain.gain.cancelScheduledValues(now);
-
-    this.masterGain.gain.setTargetAtTime(
-      volume,
-      now,
-      0.5
+    this.audio.volume = Math.max(
+      0,
+      Math.min(1, volume)
     );
+
+    await this.audio.play();
   }
 
   pause() {
-    if (!this.context || !this.masterGain) {
-      return;
-    }
+    if (!this.audio) return;
 
-    this.playing = false;
-
-    const now = this.context.currentTime;
-
-    this.masterGain.gain.cancelScheduledValues(now);
-
-    this.masterGain.gain.setTargetAtTime(
-      0,
-      now,
-      0.3
-    );
+    this.audio.pause();
   }
 
   setVolume(volume: number) {
-    if (
-      !this.context ||
-      !this.masterGain ||
-      !this.playing
-    ) {
-      return;
-    }
+    if (!this.audio) return;
 
-    this.masterGain.gain.setTargetAtTime(
-      Math.max(0, Math.min(1, volume)),
-      this.context.currentTime,
-      0.2
+    this.audio.volume = Math.max(
+      0,
+      Math.min(1, volume)
     );
   }
 
   dispose() {
-    this.oscillators.forEach((oscillator) => {
-      oscillator.stop();
+    if (!this.audio) return;
 
-      oscillator.disconnect();
-    });
+    this.audio.pause();
 
-    this.oscillators = [];
+    this.audio.currentTime = 0;
 
-    this.masterGain?.disconnect();
+    this.audio.removeAttribute("src");
 
-    if (this.context) {
-      void this.context.close();
-    }
+    this.audio.load();
 
-    this.context = null;
-
-    this.masterGain = null;
-
-    this.playing = false;
+    this.audio = null;
   }
 }
 

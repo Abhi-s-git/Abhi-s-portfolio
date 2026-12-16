@@ -92,10 +92,10 @@ export const PLANETS: PlanetConfig[] = [
   },
 
   {
-    id: "experience",
-    name: "Experience",
-    description: "Explore my skills and experiences.",
-    route: "/experience",
+    id: "skills",
+    name: "skills",
+    description: "Explore my technical skills, technologies, and expertise",
+    route: "/skills",
 
     radius: 1.6,
     position: [15, -8, 13],
