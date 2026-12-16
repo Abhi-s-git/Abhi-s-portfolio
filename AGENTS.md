@@ -1,3 +1,48 @@
+# The Abhi Universe
+
+## Project Objective
+
+Build a cinematic, interactive 3D personal portfolio
+based on planetary exploration.
+
+## Core Philosophy
+
+Explore rather than scroll.
+
+## Development Rules
+
+- Use Next.js App Router and strict TypeScript.
+- Use Three.js and React Three Fiber for 3D rendering.
+- Use GSAP for cinematic camera transitions.
+- Use Zustand for centralized state management.
+- Maintain modular and reusable components.
+- Keep personal information separate from rendering logic.
+- Never substitute genuine 3D environments with static images.
+- Never treat placeholder geometry as final visual assets.
+- Avoid unnecessary WebGL canvases.
+- Optimize textures, models and rendering performance.
+- Support mobile devices and reduced-motion preferences.
+- Do not invent personal information or project achievements.
+- Test every development milestone before proceeding.
+- Prioritize the main solar system dashboard.
+- Do not redesign the agreed concept without approval.
+
+## Navigation
+
+/                  Main Universe
+/about             About Me
+/location          Location
+/education         Education
+/internships       Internships
+/projects          Projects
+/experience        Experience
+/contact           Contact
+
+## Current Priority
+
+Complete the cinematic main solar system dashboard
+before developing individual planetary worlds.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
