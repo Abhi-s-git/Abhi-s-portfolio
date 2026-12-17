@@ -23,9 +23,6 @@ class AmbientAudio {
       Math.min(1, volume)
     );
 
-    // Prevent restarting audio that is already playing.
-    if (!this.audio.paused) return;
-
     await this.audio.play();
   }
 
@@ -45,8 +42,17 @@ class AmbientAudio {
   }
 
   dispose() {
-    // Preserve audio playback during page navigation.
-    // Do not pause, reset or destroy the audio instance.
+    if (!this.audio) return;
+
+    this.audio.pause();
+
+    this.audio.currentTime = 0;
+
+    this.audio.removeAttribute("src");
+
+    this.audio.load();
+
+    this.audio = null;
   }
 }
 
