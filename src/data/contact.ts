@@ -47,6 +47,10 @@ export const CONTACT = {
 
   email: EMAIL,
 
+  /* ========================================
+     CONTACT THEME
+  ======================================== */
+
   theme: {
     primary: "#C0D4E8",
     secondary: "#94A3B8",
@@ -62,7 +66,8 @@ export const CONTACT = {
     {
       id: "github",
       title: "GitHub",
-      description: "Explore my projects and repositories.",
+      description:
+        "Explore my projects and repositories.",
       value: "abhi-s-git",
       href: GITHUB_URL,
       actionLabel: "View Profile",
@@ -72,7 +77,8 @@ export const CONTACT = {
     {
       id: "linkedin",
       title: "LinkedIn",
-      description: "Connect with me professionally.",
+      description:
+        "Connect with me professionally.",
       value: "Abhi S",
       href: LINKEDIN_URL,
       actionLabel: "Connect",
@@ -82,7 +88,8 @@ export const CONTACT = {
     {
       id: "email",
       title: "Email",
-      description: "Let's start a conversation.",
+      description:
+        "Let's start a conversation.",
       value: EMAIL,
       href: EMAIL ? `mailto:${EMAIL}` : "",
       actionLabel: "Send Email",
@@ -92,55 +99,57 @@ export const CONTACT = {
   ] satisfies ContactChannel[],
 
   /* ========================================
-     PORTFOLIO AI ASSISTANT
+     PERSONAL AI ASSISTANT
   ======================================== */
 
   assistant: {
-    name: "Portfolio AI",
+    name: "Abhi's AI Assistant",
 
-    title: "Explore My Work Through AI.",
+    title: "Personal Portfolio Assistant",
 
     description:
-      "An AI assistant designed to help you discover my projects, professional experience and technical background.",
+      "Learn more about Abhi's professional background, projects, experience and technical expertise.",
 
     welcomeMessage:
-      "Hello! I'm Abhi's portfolio AI assistant. Ask me about his projects, internships, education or technical expertise.",
+      "Hi! I'm Abhi's personal AI assistant. Ask me about his projects, professional experience, education or technical expertise. How can I help you?",
 
     placeholder:
-      "Ask me about Abhi...",
+      "Ask me anything about Abhi...",
 
     suggestedQuestions: [
       {
         id: "projects",
-        label: "Explore Projects",
-        question: "Tell me about Abhi's projects.",
+        label: "Projects",
+        question:
+          "What projects has Abhi worked on?",
+      },
+      {
+        id: "experience",
+        label: "Experience",
+        question:
+          "Tell me about Abhi's professional experience.",
       },
       {
         id: "skills",
         label: "Technical Skills",
-        question: "What are Abhi's technical skills?",
-      },
-      {
-        id: "experience",
-        label: "Work Experience",
-        question: "Tell me about Abhi's internships.",
+        question:
+          "What are Abhi's technical skills?",
       },
       {
         id: "education",
         label: "Education",
-        question: "What is Abhi's educational background?",
+        question:
+          "What is Abhi's educational background?",
       },
     ],
   },
-
 } as const;
 
 /* ========================================
    HELPER FUNCTIONS
 ======================================== */
 
-export function getContactChannels():
-  readonly ContactChannel[] {
+export function getContactChannels(): readonly ContactChannel[] {
   return CONTACT.channels;
 }
 

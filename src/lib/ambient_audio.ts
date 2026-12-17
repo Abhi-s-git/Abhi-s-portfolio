@@ -9,9 +9,7 @@ class AmbientAudio {
     this.audio = new Audio("/audio/interstellar.mp3");
 
     this.audio.loop = true;
-
     this.audio.volume = 0.25;
-
     this.audio.preload = "auto";
   }
 
@@ -24,6 +22,9 @@ class AmbientAudio {
       0,
       Math.min(1, volume)
     );
+
+    // Prevent restarting audio that is already playing.
+    if (!this.audio.paused) return;
 
     await this.audio.play();
   }
@@ -44,17 +45,8 @@ class AmbientAudio {
   }
 
   dispose() {
-    if (!this.audio) return;
-
-    this.audio.pause();
-
-    this.audio.currentTime = 0;
-
-    this.audio.removeAttribute("src");
-
-    this.audio.load();
-
-    this.audio = null;
+    // Preserve audio playback during page navigation.
+    // Do not pause, reset or destroy the audio instance.
   }
 }
 

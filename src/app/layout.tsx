@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
+import ChatbotWidget from "../components/chatbot/chatbot_widget";
 export const metadata: Metadata = {
   title: "The Abhi Universe | Abhi Nishan",
   description:
@@ -14,7 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}
+        <ChatbotWidget />
+      </body>
     </html>
   );
 }
