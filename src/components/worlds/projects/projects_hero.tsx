@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-
+import ProjectsIllustration from "./projects_illustration";
 import {
   PROJECTS,
   getProjectCount,
@@ -312,64 +312,7 @@ export default function ProjectsHero() {
             lg:min-h-[550px]
           "
         >
-          {/* Temporary engineering core placeholder */}
-
-          <div
-            aria-hidden="true"
-            className="
-              relative flex aspect-square
-              w-full max-w-[420px]
-              items-center justify-center
-            "
-          >
-            <div
-              className="
-                absolute inset-0 rounded-full
-                border border-[#FF541F]/10
-              "
-            />
-
-            <div
-              className="
-                absolute inset-[12%] rounded-full
-                border border-dashed border-[#FF541F]/20
-              "
-            />
-
-            <div
-              className="
-                absolute inset-[25%] rounded-full
-                border border-[#FF541F]/15
-              "
-            />
-
-            <div
-              className="
-                absolute h-40 w-40
-                rounded-full bg-[#FF541F]/10
-                blur-[70px]
-              "
-            />
-
-            <div
-              className="
-                relative flex h-32 w-32
-                rotate-45 items-center
-                justify-center rounded-xl
-                border border-[#FF541F]/40
-                bg-[#101014]
-                shadow-[0_0_50px_rgba(255,84,31,0.1)]
-              "
-            >
-              <div
-                className="
-                  h-20 w-20 rounded-lg
-                  border border-[#FF541F]/30
-                  bg-[#FF541F]/10
-                "
-              />
-            </div>
-          </div>
+          <ProjectsIllustration />
 
         </motion.div>
       </div>
