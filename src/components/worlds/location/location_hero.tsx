@@ -248,57 +248,68 @@ export default function LocationHero() {
         </motion.p>
       </motion.div>
 
-      {/* Bottom scroll indicator */}
+     {/* Bottom scroll indicator */}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          delay: reducedMotion ? 0 : 2.5,
-          duration: reducedMotion ? 0 : 1,
-        }}
-        className="
-          absolute bottom-8 left-1/2 z-20
-          flex -translate-x-1/2
-          flex-col items-center gap-4
-        "
-      >
-        <span
-          className="
-            whitespace-nowrap text-[10px]
-            uppercase tracking-[0.3em]
-            text-[#D4AF37]
-          "
-        >
-          Explore My City
-        </span>
+<motion.a
+  href="#explore-mysore"
+  onClick={(event) => {
+    event.preventDefault();
 
-        <motion.div
-          animate={
-            reducedMotion
-              ? {}
-              : { y: [0, 7, 0] }
-          }
-          transition={{
-            duration: 1.8,
-            repeat: reducedMotion ? 0 : Infinity,
-            ease: "easeInOut",
-          }}
-          className="text-[#D4AF37]"
-        >
-          <svg
-            width="20"
-            height="26"
-            viewBox="0 0 24 30"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.3"
-            aria-hidden="true"
-          >
-            <path d="M12 2v24M5 19l7 7 7-7" />
-          </svg>
-        </motion.div>
-      </motion.div>
+    document
+      .getElementById("explore-mysore")
+      ?.scrollIntoView({
+        behavior: reducedMotion ? "instant" : "smooth",
+        block: "start",
+      });
+  }}
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{
+    delay: reducedMotion ? 0 : 2.5,
+    duration: reducedMotion ? 0 : 1,
+  }}
+  className="
+    absolute bottom-8 left-1/2 z-20
+    flex -translate-x-1/2 cursor-pointer
+    flex-col items-center gap-4
+    text-[#D4AF37] transition-colors
+    hover:text-[#F5E6C8]
+  "
+>
+  <span
+    className="
+      whitespace-nowrap text-[10px]
+      uppercase tracking-[0.3em]
+    "
+  >
+    Explore My City
+  </span>
+
+  <motion.div
+    animate={
+      reducedMotion
+        ? {}
+        : { y: [0, 7, 0] }
+    }
+    transition={{
+      duration: 1.8,
+      repeat: reducedMotion ? 0 : Infinity,
+      ease: "easeInOut",
+    }}
+  >
+    <svg
+      width="20"
+      height="26"
+      viewBox="0 0 24 30"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      aria-hidden="true"
+    >
+      <path d="M12 2v24M5 19l7 7 7-7" />
+    </svg>
+  </motion.div>
+</motion.a>
 
       {/* Bottom fade */}
 
