@@ -10,6 +10,7 @@ import LocationHero from "./location_hero";
 import PalaceGallery from "./palace_gallery";
 import ChamundiHills from "./chamundi_hills";
 import MysoreDasara from "./mysore_dasara";
+import PersonalConnection from "./personal_connection";
 
 export default function LocationPage() {
   const [entryComplete, setEntryComplete] =
@@ -52,7 +53,7 @@ export default function LocationPage() {
 
       <MysoreDasara />
 
-
+      <PersonalConnection />
 
     </PageLayout>
   );

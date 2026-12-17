@@ -52,3 +52,10 @@ next-env.d.ts
 
 # Personal photograph
 /public/images/about/profile.jpg
+# Education institution logos
+/public/images/education/nie/nie_logo.webp
+/public/images/education/jss/jss_logo.webp
+
+# Internship company logos
+/public/images/internships/bock/bock_logo.webp
+/public/images/internships/schneider/schneider_logo.webp
