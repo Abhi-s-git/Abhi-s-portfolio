@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,52 +8,39 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing
 /coverage
 
-# next.js
+# Next.js
 /.next/
 /out/
 
-# production
+# Production
 /build
 
-# misc
+# Miscellaneous
 .DS_Store
 *.pem
 
-# debug
+# Debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Environment variables
 .env*
+!.env.example
 
-# vercel
+# Vercel
 .vercel
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
 
-# Personal assets
-/public/images/about/profile.jpg
+# Prevent public resume access
 /public/documents/resume.pdf
 
 # Private documents
 /private/
-
-# Environment variables
-.env.local
-
-# Personal photograph
-/public/images/about/profile.jpg
-# Education institution logos
-/public/images/education/nie/nie_logo.webp
-/public/images/education/jss/jss_logo.webp
-
-# Internship company logos
-/public/images/internships/bock/bock_logo.webp
-/public/images/internships/schneider/schneider_logo.webp
