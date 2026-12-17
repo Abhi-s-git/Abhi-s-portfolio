@@ -1,5 +1,14 @@
-import WorldPlaceholder from "../../components/worlds/world_placeholder";
+import type { Metadata } from "next";
 
-export default function InternshipsPage() {
-  return <WorldPlaceholder planetId="internships" />;
+import InternshipsPage from "../../components/worlds/internships/internships_page";
+
+export const metadata: Metadata = {
+  title: "Internships | Abhi S",
+
+  description:
+    "Explore Abhi S's professional experience in artificial intelligence, generative AI and electronics engineering.",
+};
+
+export default function Page() {
+  return <InternshipsPage />;
 }
