@@ -39,8 +39,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Prevent public resume access
-/public/documents/resume.pdf
-
 # Private documents
 /private/

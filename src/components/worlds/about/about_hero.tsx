@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import ResumeAccessModal from "./resume_access_modal";
 
 import { PROFILE } from "../../../data/profile";
-
 import SectionReveal from "../../shared/section_reveal";
 
 export default function AboutHero() {
@@ -61,16 +59,13 @@ export default function AboutHero() {
         {/* Left side — Personal introduction */}
 
         <div>
-
           <SectionReveal delay={0.1}>
             <div className="mb-10 flex items-center gap-4">
-
               <span className="h-px w-10 bg-[#E89A56]" />
 
               <span className="text-[11px] uppercase tracking-[0.35em] text-[#E89A56]">
                 01 / Get to know me
               </span>
-
             </div>
           </SectionReveal>
 
@@ -125,7 +120,31 @@ export default function AboutHero() {
           <SectionReveal delay={0.6}>
             <div className="mt-10 flex flex-wrap gap-4">
 
-             <ResumeAccessModal />
+              {/* Public resume link */}
+
+              <a
+                href="/documents/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  group flex items-center gap-5
+                  border border-[#E89A56]
+                  bg-[#E89A56]
+                  px-7 py-4
+                  text-xs font-medium uppercase
+                  tracking-[0.15em]
+                  text-black
+                  transition-all duration-300
+                  hover:bg-transparent
+                  hover:text-[#E89A56]
+                "
+              >
+                View Resume
+
+                <span className="text-lg transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
+                  ↗
+                </span>
+              </a>
 
               <Link
                 href="/projects"
