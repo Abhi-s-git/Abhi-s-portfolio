@@ -38,7 +38,7 @@ export default function SpaceBackground() {
 
       {/* Supermassive black hole */}
     <BlackHole
-    position={[240, 120, -450]}
+    position={[320, 160, -450]}
     size={110}
     intensity={0.75}
     />

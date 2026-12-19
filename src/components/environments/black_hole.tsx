@@ -22,7 +22,7 @@ interface BlackHoleProps {
 }
 
 export default function BlackHole({
-  position = [65, 35, -150],
+  position = [100, 50, -150],
   size = 48,
   intensity = 0.85,
 }: BlackHoleProps) {
