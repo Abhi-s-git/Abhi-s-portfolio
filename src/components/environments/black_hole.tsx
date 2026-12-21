@@ -9,7 +9,6 @@ import {
   type Mesh,
   type ShaderMaterial,
 } from "three";
-
 import {
   blackHoleVertexShader,
   blackHoleFragmentShader,
@@ -20,7 +19,6 @@ interface BlackHoleProps {
   size?: number;
   intensity?: number;
 }
-
 export default function BlackHole({
   position = [100, 50, -150],
   size = 48,
@@ -43,7 +41,6 @@ export default function BlackHole({
     }),
     [intensity]
   );
-
   useFrame(({ clock, camera }) => {
     // Animate the accretion disk
     if (materialRef.current) {
