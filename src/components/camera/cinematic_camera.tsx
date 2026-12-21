@@ -46,6 +46,7 @@ export default function CinematicCamera() {
 
   const reducedMotion = useRef(false);
 
+
   // Cinematic opening sequence
   useEffect(() => {
     const controls = controlsRef.current;
@@ -83,6 +84,8 @@ export default function CinematicCamera() {
 
       duration: 3.5,
 
+
+    
       ease: "power2.inOut",
 
       onUpdate: () => {
